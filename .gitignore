@@ -1,0 +1,6 @@
+.amo/
+examples/tiny-engine/*.mp4
+examples/tiny-engine/frames_tmp/
+__pycache__/
+*.pyc
+.DS_Store

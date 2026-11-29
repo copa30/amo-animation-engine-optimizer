@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMO report</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#0B0F14;--card:#121923;--line:#223041;--txt:#E8EEF4;--mut:#8C9AA9;--teal:#4FE0C5;--amber:#FFC46B;--red:#FF6B6B;--grey:#6B7A8C}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#11303a 0,transparent 60%),radial-gradient(900px 500px at 110% 0,#2b2414 0,transparent 55%),var(--bg);color:var(--txt);font:16px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 24px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.18em;color:var(--teal)}
+.lang{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);font:600 12px Inter,sans-serif;padding:6px 12px;cursor:pointer}
+.lang button.on{background:var(--teal);color:#06231d}
+h1{font:700 clamp(36px,6vw,64px)/1.02 'Space Grotesk',sans-serif;margin:26px 0 8px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:18px;max-width:760px}
+.mach{margin-top:14px;font:500 13px 'JetBrains Mono',monospace;color:var(--mut)}
+.mach b{color:var(--txt);font-weight:500}
+h2{font:700 24px 'Space Grotesk',sans-serif;margin:44px 0 6px}
+.hint{color:var(--mut);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;position:relative}
+.kpi .k{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.kpi .big{font:700 46px/1.1 'Space Grotesk',sans-serif;margin-top:6px}
+.kpi .u{color:var(--mut);font-size:16px;margin-left:4px}
+.kpi .chip{display:inline-block;margin-top:6px;font:500 15px 'JetBrains Mono',monospace;padding:3px 10px;border-radius:8px;background:rgba(255,196,107,.12);color:var(--amber)}
+.kpi .chip.ok{background:rgba(79,224,197,.12);color:var(--teal)}
+.kpi .chip.bad{background:rgba(255,107,107,.12);color:var(--red)}
+.bars{margin-top:12px;display:grid;gap:5px}
+.bl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.bt{height:8px;border-radius:5px;background:#1B2533;overflow:hidden}
+.bf{height:100%;border-radius:5px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bf.g{background:var(--grey)}.bf.t{background:var(--teal)}.bf.a{background:var(--amber)}
+.verdict{margin-top:22px;padding:16px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:flex;gap:14px;align-items:flex-start}
+.verdict .dot{width:12px;height:12px;border-radius:50%;margin-top:7px;flex:none}
+#recipe{overflow-x:auto;border-radius:14px}
+table{width:100%;min-width:560px;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+th{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+td.n{font-family:'JetBrains Mono',monospace;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.tag{font:500 12px 'JetBrains Mono',monospace;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.tag.identical{background:rgba(79,224,197,.14);color:var(--teal)}
+.tag.visually-equal{background:rgba(79,224,197,.08);color:#9de9da}
+.tag.changed,.tag.mismatch{background:rgba(255,107,107,.14);color:var(--red)}
+.tag.intended{background:rgba(255,196,107,.14);color:var(--amber)}
+.tag.ref{background:rgba(140,154,169,.14);color:var(--txt)}
+.tag.none{background:#1B2533;color:var(--mut)}
+.stages{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.st{display:grid;grid-template-columns:130px 1fr 1fr;gap:12px;align-items:center;font-size:13px}
+.st .nm{font-family:'JetBrains Mono',monospace;color:var(--mut);overflow:hidden;text-overflow:ellipsis}
+.st .v{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mut);margin-top:2px}
+.proof{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.proof .pn{font:700 52px 'Space Grotesk',sans-serif}
+.foot{margin-top:46px;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.foot a{color:var(--teal);text-decoration:none}
+.empty{color:var(--mut);font-style:italic}
+@media(max-width:640px){.st{grid-template-columns:90px 1fr}.st>div:last-child{grid-column:2}.proof{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bf{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">AMO · ANIMATION ENGINE OPTIMIZER</div>
+    <div class="lang"><button data-l="en">EN</button><button data-l="pt">PT</button></div></div>
+  <h1 id="h1"></h1>
+  <div class="sub" id="sub"></div>
+  <div class="mach" id="mach"></div>
+  <div class="grid" id="kpis"></div>
+  <div class="verdict" id="verdict"></div>
+
+  <h2 data-t="recipeH"></h2><p class="hint" data-t="recipeP"></p>
+  <div id="recipe"></div>
+
+  <h2 data-t="stagesH"></h2><p class="hint" data-t="stagesP"></p>
+  <div id="stages"></div>
+
+  <h2 data-t="proofH"></h2><p class="hint" data-t="proofP"></p>
+  <div id="proof"></div>
+
+  <div class="foot"><span id="gen"></span><span><span data-t="made"></span> <a id="repo" target="_blank" rel="noopener">AMO</a></span></div>
+</div>
+<script>
+var D=/*__AMO_DATA__*/null;
+var I={
+en:{h1a:"{x}× faster",h1b:" per frame.",h1same:"Already well optimized.",h1small:"{p}% faster per frame.",h1slow:"Slower than the baseline.",
+sub:"Measured with AMO on {p}: baseline vs best run, same machine, same output.",subn:"Measured with AMO on {p}.",
+k_ms:"Time per frame",k_ep:"Episode of {n} frames",k_p95:"Worst case (P95) per frame",k_id:"Identical frames",k_wall:"Total render time",
+before:"before",after:"after",u_ms:"ms",u_min:"min",u_s:"s",
+v_big:"Big gain. The numbers below come from real runs on this machine.",v_mod:"Modest gain. Worth keeping if the pixels are proven equal.",
+v_same:"The gain is under 5%. This engine was already in good shape here; AMO found little to cut.",v_slow:"The best run is slower than the baseline. Revert or keep investigating.",
+v_noproof:" No pixel proof yet for this run: run `amo.py compare`.",v_proof_ok:" Pixel proof: {i}/{n} frames identical.",v_proof_eq:" Pixel proof: all frames visually equal (min {d} dB).",v_proof_bad:" Warning: the frames changed ({i}/{n} identical).",
+recipeH:"The recipe",recipeP:"Each optimization, in the order it was tried, with its own measurement.",
+r_step:"Step",r_ms:"ms / frame",r_d:"vs baseline",r_px:"Pixels",r_st:"Status",
+st_kept:"kept",st_reverted:"reverted","st_intended-change":"intended change",st_pending:"pending",
+px_identical:"identical","px_visually-equal":"visually equal",px_changed:"changed",px_mismatch:"mismatch",px_none:"not tested",px_ref:"reference",
+stagesH:"Where the time goes",stagesP:"Per-stage time reported by the engine (AMO_STAGE marks), baseline vs best.",nostages:"The engine did not report stages. Print `AMO_STAGE <name> <ms>` lines to see this breakdown.",
+proofH:"Proof that the image did not change",proofP:"Every frame decoded and hashed. Identical means the same pixel values, not just “looks the same”.",noproof:"No comparison yet. Run `amo.py ref` on both renders, then `amo.py compare baseline <best>`.",
+pr_id:"frames identical",pr_psnr:"Lowest PSNR on differing frames: {d} dB (threshold {t} dB).",
+mach:"Machine",gpu:"GPU",gen:"Generated {d} · AMO v{v}",made:"Made with",runs:"run",noruns:"no runs"},
+pt:{h1a:"{x}× mais rápido",h1b:" por quadro.",h1same:"Já estava bem otimizado.",h1small:"{p}% mais rápido por quadro.",h1slow:"Mais lento que a linha de base.",
+sub:"Medido com o AMO em {p}: linha de base contra a melhor execução, mesma máquina, mesma saída.",subn:"Medido com o AMO em {p}.",
+k_ms:"Tempo por quadro",k_ep:"Episódio de {n} quadros",k_p95:"Pior caso (P95) por quadro",k_id:"Quadros idênticos",k_wall:"Tempo total de render",
+before:"antes",after:"depois",u_ms:"ms",u_min:"min",u_s:"s",
+v_big:"Ganho grande. Os números abaixo vêm de execuções reais nesta máquina.",v_mod:"Ganho moderado. Vale manter se os pixels forem provados iguais.",
+v_same:"O ganho ficou abaixo de 5%. Este motor já estava bem resolvido aqui; o AMO achou pouco para cortar.",v_slow:"A melhor execução está mais lenta que a linha de base. Reverta ou continue investigando.",
+v_noproof:" Ainda sem prova de pixels para esta execução: rode `amo.py compare`.",v_proof_ok:" Prova de pixels: {i}/{n} quadros idênticos.",v_proof_eq:" Prova de pixels: todos os quadros visualmente iguais (mín. {d} dB).",v_proof_bad:" Atenção: os quadros mudaram ({i}/{n} idênticos).",
+recipeH:"A receita",recipeP:"Cada otimização, na ordem em que foi testada, com a sua própria medição.",
+r_step:"Etapa",r_ms:"ms / quadro",r_d:"vs base",r_px:"Pixels",r_st:"Situação",
+st_kept:"mantida",st_reverted:"revertida","st_intended-change":"mudança intencional",st_pending:"pendente",
+px_identical:"idênticos","px_visually-equal":"visualmente iguais",px_changed:"mudaram",px_mismatch:"incompatíveis",px_none:"sem teste",px_ref:"referência",
+stagesH:"Para onde vai o tempo",stagesP:"Tempo por etapa informado pelo motor (marcas AMO_STAGE), base contra a melhor.",nostages:"O motor não informou etapas. Imprima linhas `AMO_STAGE <nome> <ms>` para ver esta divisão.",
+proofH:"Prova de que a imagem não mudou",proofP:"Cada quadro decodificado e com hash. Idêntico quer dizer os mesmos valores de pixel, não só “parece igual”.",noproof:"Ainda sem comparação. Rode `amo.py ref` nos dois renders e depois `amo.py compare baseline <melhor>`.",
+pr_id:"quadros idênticos",pr_psnr:"Menor PSNR nos quadros diferentes: {d} dB (limite {t} dB).",
+mach:"Máquina",gpu:"GPU",gen:"Gerado em {d} · AMO v{v}",made:"Feito com",runs:"execução",noruns:"sem execuções"}};
+var L=(D&&D.lang&&D.lang!=="auto")?D.lang:((navigator.language||"en").toLowerCase().indexOf("pt")===0?"pt":"en");
+var m=/[?&]lang=(pt|en)/.exec(location.search);if(m)L=m[1];
+function T(k,o){var s=(I[L][k]!==undefined?I[L][k]:I.en[k])||k;if(o)for(var x in o)s=s.split("{"+x+"}").join(o[x]);return s}
+function F(n,d){if(n===null||n===undefined||isNaN(n))return "–";return Number(n).toLocaleString(L==="pt"?"pt-BR":"en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(id){return document.getElementById(id)}
+function msf(r){return r?(r.ms_per_frame_wall!=null?r.ms_per_frame_wall:(r.frame_ms?r.frame_ms.mean:null)):null}
+
+var runs=D.runs||{},labels=Object.keys(runs).sort(function(a,b){return (runs[a].created_at||"")<(runs[b].created_at||"")?-1:1});
+var base=runs[D.baseline]||runs[labels[0]];
+var best=D.best&&runs[D.best];
+if(!best){best=base;labels.forEach(function(l){var r=runs[l];if(msf(r)!=null&&(msf(best)==null||msf(r)<msf(best)))best=r})}
+function findCmp(a,b){var c=D.compares||{},k;for(k in c)if(c[k].a===a&&c[k].b===b)return c[k];for(k in c)if(c[k].b===b)return c[k];return null}
+var proof=best&&base&&best!==base?findCmp(base.label,best.label):null;
+
+function render(){
+document.documentElement.lang=L==="pt"?"pt-BR":"en";
+[].forEach.call(document.querySelectorAll(".lang button"),function(b){b.classList.toggle("on",b.getAttribute("data-l")===L)});
+[].forEach.call(document.querySelectorAll("[data-t]"),function(e){e.textContent=T(e.getAttribute("data-t"))});
+var a=msf(base),b=msf(best),g=(a&&b)?(b-a)/a*100:null,x=(a&&b)?a/b:null;
+var proj=E(D.title||(D.machine&&D.machine.project)||"this project");
+var h;
+if(g===null||best===base)h=E(T("h1same"));
+else if(g>0)h=E(T("h1slow"));
+else if(g>-5)h=E(T("h1same"));
+else if(x>=1.5)h="<em>"+E(T("h1a",{x:F(x,x>=10?0:1)}))+"</em>"+E(T("h1b"));
+else h="<em>"+E(T("h1small",{p:F(-g,0)}))+"</em>";
+$("h1").innerHTML=h;
+$("sub").textContent=best!==base?T("sub",{p:D.title||(D.machine&&D.machine.project)||"this project"}):T("subn",{p:D.title||(D.machine&&D.machine.project)||"this project"});
+var mc=(D.machine&&D.machine.machine)||(best&&best.machine)||null,ms=[];
+if(mc){var gp=(mc.gpus||[]).map(function(q){return q.name+(q.kind&&q.kind!=="unknown"?" ("+q.kind+")":"")}).join(" + ");
+ms.push("<b>"+E(T("gpu"))+":</b> "+E(gp||"–"));ms.push("<b>CPU:</b> "+E(mc.cpu&&mc.cpu.name)+" · "+E(mc.cpu&&mc.cpu.threads)+"T");if(mc.ram_gb)ms.push(E(mc.ram_gb)+" GB RAM");ms.push(E(mc.os))}
+$("mach").innerHTML=ms.join(" &nbsp;·&nbsp; ");
+
+/* kpis */
+var K=[];
+function kpi(k,va,vb,d,u,lowerBetter){K.push({k:k,a:va,b:vb,d:d,u:u,lb:lowerBetter!==false})}
+if(a!=null)kpi(T("k_ms"),a,b,1,T("u_ms"));
+if(D.episode_frames&&a!=null)kpi(T("k_ep",{n:F(D.episode_frames,0)}),a*D.episode_frames/60000,b*D.episode_frames/60000,1,T("u_min"));
+else if(base&&base.wall_s)kpi(T("k_wall"),base.wall_s.median,best.wall_s.median,base.wall_s.median<100?2:0,T("u_s"));
+if(base&&base.frame_ms&&best&&best.frame_ms)kpi(T("k_p95"),base.frame_ms.p95,best.frame_ms.p95,1,T("u_ms"));
+var html="";
+K.forEach(function(q,i){var gg=q.a?(q.b-q.a)/q.a*100:0,cls=gg<-0.5?"ok":gg>0.5?"bad":"";
+var w1=q.a&&q.b?Math.max(Math.min(q.b/q.a,1)*100,1.5):100,w0=q.b>q.a?q.a/q.b*100:100;
+html+='<div class="kpi"><div class="k">'+E(q.k)+'</div><div><span class="big" data-v="'+q.b+'" data-d="'+q.d+'" data-a="'+q.a+'">'+F(q.a,q.d)+'</span><span class="u">'+E(q.u)+'</span></div>'+
+(best!==base?'<span class="chip '+cls+'">'+(gg<=0?"−":"+")+F(Math.abs(gg),(Math.abs(gg)<10||(Math.abs(gg)>99&&Math.abs(gg)<100))?1:0)+'%</span>':'')+
+'<div class="bars"><div class="bl"><span>'+E(T("before"))+'</span><span>'+F(q.a,q.d)+'</span></div><div class="bt"><div class="bf g" data-w="'+w0+'"></div></div>'+
+'<div class="bl"><span>'+E(T("after"))+'</span><span>'+F(q.b,q.d)+'</span></div><div class="bt"><div class="bf t" data-w="'+w1+'"></div></div></div></div>'});
+if(proof){var pc=proof.identical===proof.compared;
+html+='<div class="kpi"><div class="k">'+E(T("k_id"))+'</div><div><span class="big">'+F(proof.identical,0)+'</span><span class="u">/ '+F(proof.compared,0)+'</span></div><span class="chip '+(pc?"ok":proof.verdict==="visually-equal"?"":"bad")+'">'+E(T("px_"+proof.verdict))+'</span></div>'}
+$("kpis").innerHTML=html;
+
+/* verdict */
+var vk=g===null||best===base?"v_same":g>0?"v_slow":g>-5?"v_same":g>-15?"v_mod":"v_big";
+var vt=T(vk),col=vk==="v_big"?"var(--teal)":vk==="v_mod"?"var(--amber)":vk==="v_slow"?"var(--red)":"var(--grey)";
+if(best!==base){if(!proof)vt+=T("v_noproof");else if(proof.verdict==="identical")vt+=T("v_proof_ok",{i:F(proof.identical,0),n:F(proof.compared,0)});
+else if(proof.verdict==="visually-equal")vt+=T("v_proof_eq",{d:F(proof.psnr_db&&proof.psnr_db.min,1)});else vt+=T("v_proof_bad",{i:F(proof.identical,0),n:F(proof.compared,0)})}
+$("verdict").innerHTML='<span class="dot" style="background:'+col+'"></span><div>'+E(vt)+'</div>';
+
+/* recipe */
+var J=D.journal||[],rows="";
+var steps=J.length?J:labels.map(function(l){return{title:l,run:l,status:l===base.label?"kept":"pending"}});
+steps.forEach(function(s,i){var r=runs[s.run],v=msf(r),dd=(a&&v!=null)?(v-a)/a*100:null;
+var c=s.compare?(D.compares||{})[s.compare]:(r&&base&&r!==base?findCmp(base.label,r.label):null);
+var px=c?c.verdict:(r&&r===base?"ref":"none"),pxl=T("px_"+px);if(s.status==="intended-change"&&c&&c.verdict!=="identical"){px="intended";pxl=T("st_intended-change")}
+rows+='<tr><td>'+(i+1)+'. '+E(s.title)+(s.note?'<div style="color:var(--mut);font-size:12px">'+E(s.note)+'</div>':'')+'</td><td class="n">'+F(v,1)+'</td><td class="n">'+(dd==null||r===base?"–":(dd<=0?"−":"+")+F(Math.abs(dd),1)+"%")+'</td><td><span class="tag '+px+'">'+E(pxl)+'</span></td><td>'+E(T("st_"+(s.status||"pending")))+'</td></tr>'});
+$("recipe").innerHTML='<table><thead><tr><th>'+E(T("r_step"))+'</th><th>'+E(T("r_ms"))+'</th><th>'+E(T("r_d"))+'</th><th>'+E(T("r_px"))+'</th><th>'+E(T("r_st"))+'</th></tr></thead><tbody>'+rows+'</tbody></table>';
+
+/* stages */
+var sa=(base&&base.stages_ms)||{},sb=(best&&best.stages_ms)||{},keys=Object.keys(sa);Object.keys(sb).forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)});
+if(!keys.length)$("stages").innerHTML='<p class="empty">'+E(T("nostages"))+'</p>';
+else{var mx=0;keys.forEach(function(k){mx=Math.max(mx,sa[k]||0,sb[k]||0)});keys.sort(function(p,q){return (sa[q]||0)-(sa[p]||0)});
+$("stages").innerHTML='<div class="stages">'+keys.map(function(k){return '<div class="st"><div class="nm">'+E(k)+'</div><div><div class="bt"><div class="bf g" data-w="'+((sa[k]||0)/mx*100)+'"></div></div><div class="v">'+E(T("before"))+' '+F(sa[k]||0,0)+' ms</div></div><div><div class="bt"><div class="bf t" data-w="'+((sb[k]||0)/mx*100)+'"></div></div><div class="v">'+E(T("after"))+' '+F(sb[k]||0,0)+' ms</div></div></div>'}).join("")+'</div>'}
+
+/* proof */
+if(!proof)$("proof").innerHTML='<p class="empty">'+E(T("noproof"))+'</p>';
+else $("proof").innerHTML='<div class="proof"><div class="pn" style="color:'+(proof.verdict==="identical"?"var(--teal)":proof.verdict==="visually-equal"?"#9de9da":"var(--red)")+'">'+F(proof.identical,0)+'/'+F(proof.compared,0)+'</div><div><b>'+E(T("pr_id"))+'</b> · <span class="tag '+proof.verdict+'">'+E(T("px_"+proof.verdict))+'</span>'+
+(proof.psnr_db&&proof.psnr_db.min!=null?'<div style="color:var(--mut);margin-top:6px">'+E(T("pr_psnr",{d:F(proof.psnr_db.min,1),t:F(proof.threshold_db,0)}))+'</div>':'')+
+'<div style="color:var(--mut);margin-top:6px;font:500 12px JetBrains Mono,monospace">'+E(proof.a)+' → '+E(proof.b)+'</div></div></div>';
+
+$("gen").textContent=T("gen",{d:(D.generated_at||"").slice(0,16).replace("T"," "),v:D.amo_version||""});
+var rp=$("repo");rp.href=D.repo||"#";rp.textContent="AMO";
+requestAnimationFrame(function(){requestAnimationFrame(animate)});
+}
+function animate(){
+[].forEach.call(document.querySelectorAll(".bf"),function(e){e.style.width=e.getAttribute("data-w")+"%"});
+var big=document.querySelectorAll(".big[data-v]"),t0=performance.now(),red=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+(function s(now){var k=red?1:Math.min((now-t0)/1300,1),e=1-Math.pow(1-k,3);
+[].forEach.call(big,function(b){var A=+b.getAttribute("data-a"),B=+b.getAttribute("data-v");b.textContent=F(A+(B-A)*e,+b.getAttribute("data-d"))});
+if(k<1)requestAnimationFrame(s)})(t0);
+}
+[].forEach.call(document.querySelectorAll(".lang button"),function(b){b.onclick=function(){L=b.getAttribute("data-l");render()}});
+if(!D){document.body.innerHTML='<div class="wrap"><h1>AMO</h1><p>Run <code>python scripts/amo.py report</code> to fill this template.</p></div>'}else render();
+</script>
+</body>
+</html>
