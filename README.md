@@ -102,7 +102,7 @@ AMO_STAGE encode 8210   # per stage, milliseconds (summed)
 
 ## Need it done for you?
 
-Optimization audits for channels and studios (measure, optimize, report) — contact: _add your link here_.
+Optimization audits for channels and studios (measure, optimize, report) — contact: https://x.com/andre_copati.
 
 ## License
 
