@@ -16,6 +16,12 @@ Python frame scripts. It was born from optimizing a real engine, *Motor Scientif
 | worst case (P95) per frame | 278.2 ms | **124.1 ms (−55%)** |
 | reference frames identical | 89/94 | **94/94** |
 
+![The "after" scene: container ship at sunset, rendered with Three.js + ffmpeg](docs/media/render-lab-after.jpg)
+
+| before (v1) × after | |
+|---|---|
+| ![Before and after wipe](docs/media/render-lab-before-after.jpg) | **The "after" look:** Gerstner ocean waves, sky reflection and sun glints on the water, bow foam and wake, a modelled hull with textured containers, ACES tone mapping. All in Three.js, rendered frame by frame and encoded with ffmpeg.<br><br>▶ [Watch the 23 s video](docs/media/render-lab-en-720p.mp4) · 🧪 [Try the interactive Render Lab](https://claude.ai/artifact/9QPYW1KfE9NE9h8VYT6hTL) |
+
 Those are the numbers of *one* engine on *one* machine. AMO does not promise them to you.
 It measures **your** engine on **your** machine, optimizes where there is room, and tells you
 plainly when there isn't.

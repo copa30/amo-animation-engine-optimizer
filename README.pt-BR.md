@@ -16,6 +16,12 @@ otimização de um motor real, o *Motor Scientific Cinematic 3D* (Three.js + ffm
 | pior caso (P95) por quadro | 278,2 ms | **124,1 ms (−55%)** |
 | quadros de referência idênticos | 89/94 | **94/94** |
 
+![A cena "depois": navio porta-contêineres ao pôr do sol, renderizado com Three.js + ffmpeg](docs/media/render-lab-after.jpg)
+
+| antes (v1) × depois | |
+|---|---|
+| ![Comparação antes e depois](docs/media/render-lab-before-after.jpg) | **O visual "depois":** ondas de oceano Gerstner, reflexo do céu e brilho do sol na água, espuma de proa e rastro, casco modelado com contêineres texturizados e tone mapping ACES. Tudo em Three.js, renderizado quadro a quadro e codificado com ffmpeg.<br><br>▶ [Ver o vídeo de 23 s](docs/media/render-lab-en-720p.mp4) · 🧪 [Abrir o Render Lab interativo](https://claude.ai/artifact/9QPYW1KfE9NE9h8VYT6hTL) |
+
 Esses são os números de *um* motor em *uma* máquina. O AMO não promete isso para você.
 Ele mede **o seu** motor na **sua** máquina, otimiza onde houver espaço e diz com clareza quando não há.
 
