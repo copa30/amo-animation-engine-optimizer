@@ -108,7 +108,7 @@ AMO_STAGE encode 8210   # por etapa, em milissegundos (somados)
 
 ## Quer que alguém faça por você?
 
-Auditoria de otimização para canais e estúdios (medir, otimizar, relatório) — contato: _coloque seu link aqui_.
+Auditoria de otimização para canais e estúdios (medir, otimizar, relatório) — contato: https://x.com/andre_copati.
 
 ## Licença
 
