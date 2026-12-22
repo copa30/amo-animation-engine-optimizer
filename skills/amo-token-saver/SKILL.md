@@ -10,9 +10,10 @@ In code-made video, most waste comes from looking: a 1080p frame costs about 2,6
 Opus 5.6 and Sonnet 5.6, and everything opened is re-read on each later request. So let the
 script answer "is it still right?" in text, and open an image only for what needs eyes.
 
-Reply in the user's language. Below, `amt` means `python "<this skill folder>/scripts/amo_tokens.py"`
-(`python3` where needed). It needs Python 3.8+ and ffmpeg. Run it from the project root; it writes
-to `.amo/tokens/`. Use the commands as given; there is no need to read the script.
+Reply in the user's language. Below, `amt` means `<python> "<this skill folder>/scripts/amo_tokens.py"`, where `<python>` is
+`py` on Windows (plain `python` there often opens the Microsoft Store instead of running) and `python3` on macOS and Linux.
+It needs Python 3.8+ and ffmpeg. Run it from the project root; it writes to `.amo/tokens/`, which git ignores by itself.
+`lock` keeps a full copy of the video there. Use the commands as given; there is no need to read the script.
 
 ## The loop
 

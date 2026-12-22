@@ -32,6 +32,10 @@ def die(msg, code=2):
 def out_path(*parts):
     p = os.path.join(ROOT, *parts)
     os.makedirs(os.path.dirname(p), exist_ok=True)
+    ign = os.path.join(ROOT, ".gitignore")             # reference videos and logs must not reach a commit
+    if not os.path.exists(ign):
+        with open(ign, "w", encoding="utf-8") as f:
+            f.write("*\n")
     return p
 
 

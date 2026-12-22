@@ -65,12 +65,16 @@ Then open Claude Code in your video project and work as usual. The skill loads b
 | `sheet out.mp4 --scenes` | One small image instead of many screenshots |
 | `usage --vs before` | Real tokens from your Claude Code session, before and after |
 
-The script runs on your computer and sends nothing anywhere.
+The script runs on your computer and sends nothing anywhere. It creates a `.amo/tokens/` folder in your project, ignored by git;
+`lock` keeps a full copy of the approved video there, and you can delete the folder at any time.
+
+**Windows:** if `python` opens the Microsoft Store, use `py` instead, for example
+`py "$HOME\.claude\skills\amo-token-saver\scripts\amo_tokens.py" check out.mp4`.
 
 ## Status
 
-First version. Tested on Linux with Remotion and with Python + FFmpeg renders. **Not yet tested on Windows or macOS.** The
-other engines are listed because the skill reads the finished video, not because each one was tested. Found a
+First version. Tested on Linux with Remotion and with Python + FFmpeg renders. On Windows, `check`, `lock`, `diff` and `sheet`
+were tested on a finished 63 s video; `run` and `usage` were not. **Not yet tested on macOS.** The other engines are listed because the skill reads the finished video, not because each one was tested. Found a
 problem? [Open an issue](https://github.com/copa30/amo-animation-engine-optimizer/issues).
 
 MIT © André Simões Copati · [@andre_copati](https://x.com/andre_copati). Independent project, not affiliated with Anthropic.

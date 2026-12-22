@@ -65,12 +65,16 @@ Depois abra o Claude Code no seu projeto de vídeo e trabalhe normalmente. A ski
 | `sheet out.mp4 --scenes` | Uma imagem pequena no lugar de vários prints |
 | `usage --vs antes` | Tokens reais da sua sessão do Claude Code, antes e depois |
 
-O script roda no seu computador e não envia nada para lugar nenhum.
+O script roda no seu computador e não envia nada para lugar nenhum. Ele cria a pasta `.amo/tokens/` no seu projeto, ignorada pelo git;
+o `lock` guarda nela uma cópia inteira do vídeo aprovado, e você pode apagar a pasta quando quiser.
+
+**Windows:** se `python` abrir a Microsoft Store, use `py`, por exemplo
+`py "$HOME\.claude\skills\amo-token-saver\scripts\amo_tokens.py" check out.mp4`.
 
 ## Situação
 
-Primeira versão. Testada em Linux, com renders em Remotion e em Python + FFmpeg. **Ainda não testada em Windows nem macOS.** Os
-outros motores estão na lista porque a skill lê o vídeo pronto, não porque cada um foi testado. Achou um problema?
+Primeira versão. Testada em Linux, com renders em Remotion e em Python + FFmpeg. No Windows, `check`, `lock`, `diff` e `sheet`
+foram testados num vídeo pronto de 63 s; `run` e `usage`, não. **Ainda não testada em macOS.** Os outros motores estão na lista porque a skill lê o vídeo pronto, não porque cada um foi testado. Achou um problema?
 [Abra uma issue](https://github.com/copa30/amo-animation-engine-optimizer/issues).
 
 MIT © André Simões Copati · [@andre_copati](https://x.com/andre_copati). Projeto independente, sem vínculo com a Anthropic.
