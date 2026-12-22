@@ -26,6 +26,14 @@ Those are the numbers of *one* engine on *one* machine. AMO does not promise the
 It measures **your** engine on **your** machine, optimizes where there is room, and tells you
 plainly when there isn't.
 
+## New: amo-token-saver
+
+A second, smaller skill in this repository. It cuts the tokens Claude spends **looking** at videos made with code:
+the same 8 frames of a reel went from 21,528 to **1,476 tokens (−93%)**, and it found 100 of 100 defects planted in a test,
+with 5 false alarms. These figures cover image review only, not the whole session.
+
+→ [What it does, how it was measured and how to install it](skills/amo-token-saver/README.md) · [Download the .skill file](downloads/amo-token-saver.skill)
+
 ## How it works
 
 ```

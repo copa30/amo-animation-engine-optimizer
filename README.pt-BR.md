@@ -25,6 +25,14 @@ otimização de um motor real, o *Motor Scientific Cinematic 3D* (Three.js + ffm
 Esses são os números de *um* motor em *uma* máquina. O AMO não promete isso para você.
 Ele mede **o seu** motor na **sua** máquina, otimiza onde houver espaço e diz com clareza quando não há.
 
+## Novo: amo-token-saver
+
+Uma segunda skill, menor, neste mesmo repositório. Ela reduz os tokens que o Claude gasta **olhando** vídeos feitos por código:
+os mesmos 8 quadros de um reel caíram de 21.528 para **1.476 tokens (−93%)**, e ela achou 100 de 100 defeitos plantados num teste,
+com 5 alarmes falsos. Esses números valem só para a revisão por imagem, não para a sessão inteira.
+
+→ [O que faz, como foi medida e como instalar](skills/amo-token-saver/README.pt-BR.md) · [Baixar o arquivo .skill](downloads/amo-token-saver.skill)
+
 ## Como funciona
 
 ```
