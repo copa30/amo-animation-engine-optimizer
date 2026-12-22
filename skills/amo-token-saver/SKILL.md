@@ -88,7 +88,7 @@ For prices, sources or a cost question, read `references/models-5-6.md`.
 
 ## Proving the saving
 
-`amt usage --save before` reads the real token counts from the current Claude Code session log. After a
+`amt usage --save before` reads the real token counts from the current Claude Code session log (or from `--session FILE.jsonl`). After a
 similar task with this skill, `amt usage --vs before` shows the difference, and the largest tool results
 show what to fix next. Compare similar tasks only. Sheet and log figures printed by the other commands are
 estimates; call them that. Never promise a percentage.

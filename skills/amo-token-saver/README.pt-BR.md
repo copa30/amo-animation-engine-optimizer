@@ -74,7 +74,7 @@ o `lock` guarda nela uma cópia inteira do vídeo aprovado, e você pode apagar 
 ## Situação
 
 Primeira versão. Testada em Linux, com renders em Remotion e em Python + FFmpeg. No Windows, `check`, `lock`, `diff` e `sheet`
-foram testados num vídeo pronto de 63 s; `run` e `usage`, não. **Ainda não testada em macOS.** Os outros motores estão na lista porque a skill lê o vídeo pronto, não porque cada um foi testado. Achou um problema?
+foram testados num vídeo pronto de 63 s, e `run` e `usage`, numa sessão real. **Ainda não testada em macOS.** Os outros motores estão na lista porque a skill lê o vídeo pronto, não porque cada um foi testado. Achou um problema?
 [Abra uma issue](https://github.com/copa30/amo-animation-engine-optimizer/issues).
 
 MIT © André Simões Copati · [@andre_copati](https://x.com/andre_copati). Projeto independente, sem vínculo com a Anthropic.

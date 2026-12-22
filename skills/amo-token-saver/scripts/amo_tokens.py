@@ -19,8 +19,25 @@ ROOT = os.path.join(".amo", "tokens")
 PATCH, MAX_EDGE, MAX_TOKENS = 28, 2576, 4784
 # USD per million tokens (input, 5m write, 1h write, cache read, output), checked 2026-12-22.
 # https://platform.claude.com/docs/en/about-claude/pricing
-PRICES = {"claude-opus-5-6": (4, 5, 8, .20, 20), "claude-opus-5-5": (4, 5, 8, .20, 20),
-          "claude-sonnet-5-6": (2, 2.5, 4, .10, 10), "claude-sonnet-5-5": (2, 2.5, 4, .10, 10)}
+PRICES = {}
+for _names, _p in (("fable-5-2 mythos-5-2", (8, 10, 16, .20, 40)), ("fable-5-1 mythos-5-1", (10, 12.5, 20, .25, 50)),
+                   ("fable-5 mythos-5", (10, 12.5, 20, 1, 50)), ("opus-5-6 opus-5-5", (4, 5, 8, .20, 20)),
+                   ("opus-5 opus-4-8 opus-4-7 opus-4-6 opus-4-5", (5, 6.25, 10, .50, 25)),
+                   ("sonnet-5-6 sonnet-5-5", (2, 2.5, 4, .10, 10)), ("sonnet-5", (2, 2.5, 4, .20, 10)),
+                   ("sonnet-4-6 sonnet-4-5", (3, 3.75, 6, .30, 15)), ("haiku-5-5", (.10, .125, .20, .01, .50)),
+                   ("haiku-4-5", (1, 1.25, 2, .10, 5))):
+    PRICES.update(("claude-" + _n, _p) for _n in _names.split())
+
+
+def price(model, v):
+    """US$ for one request, or None when the model is not in the table (checked 2026-12-22)."""
+    name = re.sub(r"(-\d{8})?(\[\w+\])?$", "", model)
+    p = PRICES.get(name)
+    if not p:
+        return None
+    if name == "claude-haiku-5-5" and sum(v[:4]) > 100000:  # long prompts cost 5x on this model
+        p = [x * 5 for x in p]
+    return sum(x * y for x, y in zip(v, p)) / 1e6
 
 
 # ------------------------------------------------------------------ helpers
@@ -496,17 +513,20 @@ def cmd_cost(a):
 FIELDS = ("input", "write5m", "write1h", "read", "output")
 
 
-def project_dir():
+def find_session():
+    """Log of the current session, and how it was found. Never guesses from another folder."""
     base = os.path.join(os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude"), "projects")
-    d = os.getcwd()
-    while True:                                        # the session may have started in a parent folder
-        p = os.path.join(base, re.sub(r"[^A-Za-z0-9]", "-", d))
-        if glob.glob(os.path.join(glob.escape(p), "*.jsonl")):
-            return p
-        up = os.path.dirname(d)
-        if up == d:
-            die("no Claude Code log for this folder under %s; pass --session FILE.jsonl" % base)
-        d = up
+    sid = os.environ.get("CLAUDE_CODE_SESSION_ID")     # set by Claude Code for the commands it runs
+    if sid:
+        hit = glob.glob(os.path.join(glob.escape(base), "*", glob.escape(sid) + ".jsonl"))
+        if hit:
+            return max(hit, key=os.path.getmtime), "current session"
+        die("no log for the current session (%s) under %s; pass --session FILE.jsonl" % (sid, base))
+    here = os.path.join(base, re.sub(r"[^A-Za-z0-9]", "-", os.getcwd()))
+    logs = glob.glob(os.path.join(glob.escape(here), "*.jsonl"))
+    if not logs:
+        die("no Claude Code log for this exact folder under %s; pass --session FILE.jsonl" % base)
+    return max(logs, key=os.path.getmtime), "latest session of this folder"
 
 
 def read_session(path, since):
@@ -557,11 +577,11 @@ def read_session(path, since):
 
 def cmd_usage(a):
     if a.session:
-        path = a.session
+        path, how = a.session, "given with --session"
         if not os.path.isfile(path):
             die("not found: " + path)
     else:
-        path = max(glob.glob(os.path.join(glob.escape(project_dir()), "*.jsonl")), key=os.path.getmtime)
+        path, how = find_session()
     since = None
     if a.since:
         m = re.fullmatch(r"(\d+)(m|h)", a.since)
@@ -575,19 +595,24 @@ def cmd_usage(a):
     by, usd, unknown = {}, 0.0, set()
     for model, v in msgs.values():
         by.setdefault(model, []).append(v)
-        pr = next((p for k, p in PRICES.items() if model.startswith(k)), None)
-        if pr:
-            usd += sum(x * y for x, y in zip(v, pr)) / 1e6
-        else:
+        c = price(model, v)
+        if c is None:
             unknown.add(model)
+        else:
+            usd += c
     tot = [sum(v[i] for _, v in msgs.values()) for i in range(5)]
     imgs = [t for _, im in results.values() for t in im]
     res = {"requests": len(msgs), **dict(zip(FIELDS, tot)), "images": len(imgs), "image_tokens": sum(imgs),
-           "usd_api_equivalent": round(usd, 4)}
-    print("session %s: %d requests, models: %s" % (os.path.basename(path)[:8], len(msgs), ", ".join(sorted(by))))
+           "usd_api_equivalent": round(usd, 4), "unpriced": sorted(unknown),
+           "session": os.path.splitext(os.path.basename(path))[0]}
+    print("session %s (%s): %d requests, models: %s" % (os.path.basename(path)[:8], how, len(msgs), ", ".join(sorted(by))))
     print("input %s | cache write %s | cache read %s | output %s" % (n_(tot[0]), n_(tot[1] + tot[2]), n_(tot[3]), n_(tot[4])))
     print("images opened: %d, ~%s tokens on entry" % (len(imgs), n_(sum(imgs))))
-    print("API-price equivalent: US$ %.2f%s" % (usd, " (without %s)" % ", ".join(sorted(unknown)) if unknown else ""))
+    if len(unknown) == len(by):
+        print("API-price equivalent: unknown (no price here for %s)" % ", ".join(sorted(unknown)))
+    else:
+        print("API-price equivalent: US$ %.2f%s" % (
+            usd, " (INCOMPLETE: no price here for %s)" % ", ".join(sorted(unknown)) if unknown else ""))
     top = sorted(((text_tokens(c) + sum(im), k) for k, (c, im) in results.items()), reverse=True)[: a.top]
     if top:
         print("largest tool results (~tokens):")
@@ -606,6 +631,8 @@ def cmd_usage(a):
                 pc = " (%+.0f%%)" % ((res[k] - o[k]) / o[k] * 100) if o[k] else ""
                 fm = (lambda x: "%.2f" % x) if k.startswith("usd") else n_
                 print("  %-18s %s -> %s%s" % (k, fm(o[k]), fm(res[k]), pc))
+        if o.get("unpriced") or unknown:
+            print("  the US$ line is incomplete; compare the tokens instead")
 
 
 # ------------------------------------------------------------------ main

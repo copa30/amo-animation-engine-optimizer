@@ -74,7 +74,7 @@ The script runs on your computer and sends nothing anywhere. It creates a `.amo/
 ## Status
 
 First version. Tested on Linux with Remotion and with Python + FFmpeg renders. On Windows, `check`, `lock`, `diff` and `sheet`
-were tested on a finished 63 s video; `run` and `usage` were not. **Not yet tested on macOS.** The other engines are listed because the skill reads the finished video, not because each one was tested. Found a
+were tested on a finished 63 s video, and `run` and `usage` on a real session. **Not yet tested on macOS.** The other engines are listed because the skill reads the finished video, not because each one was tested. Found a
 problem? [Open an issue](https://github.com/copa30/amo-animation-engine-optimizer/issues).
 
 MIT © André Simões Copati · [@andre_copati](https://x.com/andre_copati). Independent project, not affiliated with Anthropic.
